@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a routerLink="/" class="wordmark">GRANOVA<span>WOOD & METAL</span></a>
+      <p>
+        {{l.t('Considered wood and metal furniture.\nFor the spaces we share.','أثاث خشبي ومعدني بتفاصيل مدروسة.\nللمساحات اللي بتجمعنا.')}}
+      </p>
+    </div>
+    <div>
+      <span class="eyebrow">{{l.t('EXPLORE','اكتشف')}}</span
+      ><a routerLink="/products">{{l.t('Our products','منتجاتنا')}}</a
+      ><a routerLink="/custom">{{l.t('Made to measure','تصنيع خاص')}}</a
+      ><a routerLink="/about">{{l.t('Our story','حكايتنا')}}</a>
+    </div>
+    <div>
+      <span class="eyebrow">{{l.t('LET’S TALK','نتكلم عن فكرتك')}}</span
+      ><a [href]="contactUrl()" target="_blank" rel="noopener noreferrer"
+        >{{l.t('WhatsApp customer service','خدمة العملاء على واتساب')}} ↗</a
+      ><a href="tel:+201226059399" dir="ltr">01226059399</a
+      ><a routerLink="/contact">{{l.t('Cairo, Egypt','القاهرة، مصر')}}</a>
+      <p class="social-label">
+        {{l.t('Find us on Facebook & Instagram: GRANOVA','اسمنا على فيسبوك وإنستجرام: GRANOVA')}}
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span
+      >© {{year}} GRANOVA. {{l.t('All rights reserved.','جميع الحقوق محفوظة.')}}</span
+    ><span>{{l.t('Made with care in Egypt.','صُمم بعناية في مصر.')}}</span>
+  </div>
+</footer>

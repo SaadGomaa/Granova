@@ -1,0 +1,140 @@
+<section class="custom-page-head section-wrap">
+  <div>
+    <span class="eyebrow">{{l.t('MADE TO MEASURE','تصنيع خاص')}}</span>
+    <h1>
+      {{l.t('Your idea.','فكرتك.')}}<br /><em
+        >{{l.t('Made to measure.','نصنعها على مقاسك.')}}</em
+      >
+    </h1>
+    <p>
+      {{l.t('A table that fits just right. Seating for your new café. A piece you haven’t found anywhere. Let’s start with what you have in mind.','ترابيزة بالمقاس المناسب. كراسي لكافيه جديد. قطعة بتدور عليها ومش لاقيها. نبدأ من اللي في بالك.')}}
+    </p>
+    <a href="#custom-brief" class="text-link"
+      >{{l.t('Tell us about your idea','احكيلنا عن فكرتك')}}<g-icon
+        name="arrow"
+    /></a>
+  </div>
+  <div class="custom-head-image">
+    <img
+      ngSrc="images/products/verde-bistro-table/1.webp"
+      width="900"
+      height="900"
+      priority
+      disableOptimizedSrcset
+      [alt]="l.t('Sculptural metal table','طاولة معدنية بتصميم مميز')"
+    />
+  </div>
+</section>
+<section class="custom-capabilities section-wrap">
+  <span class="eyebrow"
+    >{{l.t('BUILT AROUND YOUR BRIEF','على حسب احتياجك')}}</span
+  >
+  <div class="capability-grid">
+    <article>
+      <span>01 /</span>
+      <h2>{{l.t('The right size.','المقاس المناسب.')}}</h2>
+      <p>
+        {{l.t('Share your dimensions, layout or a rough sketch. We’ll discuss the proportions and what is practical to manufacture.','شاركنا المقاسات أو تخطيط المكان أو رسمة بسيطة، ونناقش الأبعاد وإمكانية التصنيع.')}}
+      </p>
+    </article>
+    <article>
+      <span>02 /</span>
+      <h2>{{l.t('Your kind of finish.','التشطيب اللي يناسبك.')}}</h2>
+      <p>
+        {{l.t('Tell us the colours, textures and material combinations you’re considering. Final options are confirmed by our team.','قولنا الألوان والملمس ودمج الخامات اللي في بالك. الاختيارات النهائية يؤكدها فريقنا.')}}
+      </p>
+    </article>
+    <article>
+      <span>03 /</span>
+      <h2>{{l.t('One piece or a space.','قطعة أو مساحة كاملة.')}}</h2>
+      <p>
+        {{l.t('From an individual piece to coordinated furniture for cafés, restaurants and businesses. We review each enquiry on its own requirements.','من قطعة واحدة لأثاث متناسق للكافيهات والمطاعم والشركات. بندرس كل استفسار حسب متطلباته.')}}
+      </p>
+    </article>
+  </div>
+</section>
+<section id="custom-brief" class="custom-brief-section section-wrap">
+  <div class="brief-intro">
+    <span class="eyebrow">{{l.t('LET’S START SOMETHING','نبدأ من هنا')}}</span>
+    <h2>
+      {{l.t('Make room for','مساحة')}}<br /><em
+        >{{l.t('your idea.','لفكرتك.')}}</em
+      >
+    </h2>
+    <p>
+      {{l.t('A few details help us get the conversation started. Your brief opens in WhatsApp, ready for you to review and send.','تفاصيل بسيطة تساعدنا نفهم فكرتك. طلبك هيفتح في واتساب علشان تراجعه وتبعته.')}}
+    </p>
+    <p class="fine-print">
+      {{l.t('Have reference photos or drawings? Attach them in WhatsApp after opening the conversation. Feasibility, specifications, cost and timing are agreed before production.','معاك صور مرجعية أو رسومات؟ ابعتها داخل واتساب بعد فتح المحادثة. إمكانية التنفيذ والمواصفات والتكلفة والمدة يتم الاتفاق عليهم قبل التصنيع.')}}
+    </p>
+  </div>
+  <form class="brief-form" (submit)="submit($event)">
+    <div class="form-row">
+      <label for="custom-type"
+        >{{l.t('What are we making? *','هنصنع إيه؟ *')}}<select
+          id="custom-type"
+          required
+          [value]="kind()"
+          (change)="kind.set($any($event.target).value)"
+        >
+          <option value="" disabled>
+            {{l.t('Select a piece','اختار نوع القطعة')}}
+          </option>
+          <option value="chairs">
+            {{l.t('Chairs & stools','كراسي ومقاعد')}}
+          </option>
+          <option value="tables">{{l.t('Tables','ترابيزات')}}</option>
+          <option value="shelving">
+            {{l.t('Shelving & display','رفوف ووحدات عرض')}}
+          </option>
+          <option value="beds">
+            {{l.t('Beds & daybeds','سراير وشيزلونج')}}
+          </option>
+          <option value="fitout">
+            {{l.t('Furniture for a business','تجهيز أثاث لنشاط تجاري')}}
+          </option>
+          <option value="other">{{l.t('Something else','فكرة أخرى')}}</option>
+        </select></label
+      ><label for="custom-qty"
+        >{{l.t('Quantity','الكمية')}}<input
+          id="custom-qty"
+          type="number"
+          min="1"
+          max="9999"
+          step="1"
+          [value]="quantity()"
+          (input)="quantity.set($any($event.target).value)"
+      /></label>
+    </div>
+    <label for="custom-size"
+      >{{l.t('Dimensions (optional)','المقاسات (اختياري)')}}<input
+        id="custom-size"
+        maxlength="150"
+        [value]="dimensions()"
+        (input)="dimensions.set($any($event.target).value)"
+        [placeholder]="l.t('e.g. 120 × 60 × 75 cm','مثلًا ١٢٠ × ٦٠ × ٧٥ سم')" /></label
+    ><label for="custom-finish"
+      >{{l.t('Colours & materials (optional)','الألوان والخامات (اختياري)')}}<input
+        id="custom-finish"
+        maxlength="200"
+        [value]="finish()"
+        (input)="finish.set($any($event.target).value)"
+        [placeholder]="l.t('e.g. matte black frame, wooden top','مثلًا هيكل أسود مطفي وسطح خشب')" /></label
+    ><label for="custom-description"
+      >{{l.t('Tell us a little more *','تفاصيل عن فكرتك *')}}<textarea
+        id="custom-description"
+        required
+        rows="4"
+        maxlength="1500"
+        [value]="description()"
+        (input)="description.set($any($event.target).value)"
+        [placeholder]="l.t('Your space, how you’ll use it, anything that matters…','طبيعة المكان والاستخدام وأي تفاصيل مهمة…')"
+      ></textarea></label
+    ><button class="button button-dark button-full" type="submit">
+      <g-icon name="whatsapp" />{{l.t('Discuss my idea on WhatsApp','ناقش فكرتك على واتساب')}}<g-icon name="arrow" />
+    </button>
+    <p class="fine-print">
+      {{l.t('You’ll review and send the message inside WhatsApp. This is an enquiry, not an order confirmation.','هتراجع الرسالة وترسلها داخل واتساب. ده استفسار وليس تأكيد طلب.')}}
+    </p>
+  </form>
+</section>

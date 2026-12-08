@@ -1,0 +1,246 @@
+.custom-page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  padding-block: 60px 70px;
+  align-items: center;
+}
+.custom-page-head h1 {
+  margin: 24px 0 25px;
+}
+.custom-page-head p {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 460px;
+  margin-bottom: 25px;
+}
+.custom-head-image {
+  aspect-ratio: 1/1;
+  background: #ede8df;
+}
+.custom-head-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.custom-capabilities {
+  padding-block: 30px 85px;
+}
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px;
+  margin-top: 30px;
+}
+.capability-grid article {
+  border-top: 1px solid #d6d8cc;
+  padding-top: 24px;
+}
+.capability-grid article > span {
+  font-size: 11px;
+  color: #8c745e;
+}
+.capability-grid h2 {
+  font-family: Arial, Tahoma, sans-serif;
+  letter-spacing: 0;
+  font-size: 20px;
+  margin: 20px 0 14px;
+}
+.capability-grid p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.custom-brief-section {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 12%;
+  padding-block: 80px 100px;
+  background: #eeeee6;
+  max-width: none;
+}
+.brief-intro h2 {
+  margin: 22px 0 25px;
+}
+.brief-intro > p {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 380px;
+}
+.brief-intro > .fine-print {
+  font-size: 11px;
+  margin-top: 25px;
+}
+.brief-form {
+  display: grid;
+  gap: 20px;
+}
+.brief-form label {
+  font-size: 11px;
+  display: grid;
+  gap: 8px;
+}
+.brief-form input {
+  border: 1px solid #cccfc0;
+  border-radius: 0;
+  background: #fbfaf7;
+  padding: 13px 14px;
+  width: 100%;
+  color: #30352c;
+  font-size: 12px;
+  min-width: 0;
+}
+.brief-form select {
+  border: 1px solid #cccfc0;
+  border-radius: 0;
+  background: #fbfaf7;
+  padding: 13px 14px;
+  width: 100%;
+  color: #30352c;
+  font-size: 12px;
+  min-width: 0;
+}
+.brief-form textarea {
+  border: 1px solid #cccfc0;
+  border-radius: 0;
+  background: #fbfaf7;
+  padding: 13px 14px;
+  width: 100%;
+  color: #30352c;
+  font-size: 12px;
+  min-width: 0;
+}
+.brief-form textarea {
+  resize: vertical;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 1100px) {
+  .custom-brief-section {
+    gap: 7%;
+  }
+}
+@media (max-width: 800px) {
+  .custom-page-head {
+    gap: 5%;
+    padding-block: 45px;
+  }
+}
+@media (max-width: 800px) {
+  .custom-page-head h1 {
+    font-size: 48px;
+  }
+}
+@media (max-width: 800px) {
+  .custom-page-head p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .capability-grid {
+    gap: 28px;
+  }
+}
+@media (max-width: 800px) {
+  .capability-grid h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 800px) {
+  .custom-brief-section {
+    padding-block: 60px;
+    gap: 6%;
+  }
+}
+@media (max-width: 550px) {
+  .custom-page-head {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 42px 38px;
+  }
+}
+@media (max-width: 550px) {
+  .custom-page-head h1 {
+    font-size: 47px;
+    margin: 20px 0;
+  }
+}
+@media (max-width: 550px) {
+  .custom-page-head p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .custom-head-image {
+    aspect-ratio: 1.2/1;
+  }
+}
+@media (max-width: 550px) {
+  .custom-capabilities {
+    padding-block: 10px 45px;
+  }
+}
+@media (max-width: 550px) {
+  .capability-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 22px;
+  }
+}
+@media (max-width: 550px) {
+  .capability-grid article {
+    padding-top: 18px;
+  }
+}
+@media (max-width: 550px) {
+  .capability-grid h2 {
+    font-size: 21px;
+    margin: 12px 0;
+  }
+}
+@media (max-width: 550px) {
+  .capability-grid p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .custom-brief-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-block: 45px;
+  }
+}
+@media (max-width: 550px) {
+  .brief-intro h2 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 550px) {
+  .brief-intro > p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .brief-intro > .fine-print {
+    margin-top: 15px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .brief-form {
+    gap: 17px;
+  }
+}
+@media (max-width: 550px) {
+  .brief-form label {
+    font-size: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .form-row {
+    gap: 13px;
+  }
+}

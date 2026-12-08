@@ -1,0 +1,17 @@
+.featured-section {
+  padding-block: 51px 95px;
+}
+.featured-section .section-heading {
+  margin-bottom: 18px;
+}
+@media (max-width: 800px) {
+  .featured-section {
+    padding-block: 30px 60px;
+  }
+}
+@media (max-width: 550px) {
+  .featured-section {
+    padding-top: 18px;
+    padding-bottom: 48px;
+  }
+}

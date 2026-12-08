@@ -1,0 +1,108 @@
+.collection-section {
+  padding-block: 40px 72px;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.category-image {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #eae6dd;
+}
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.category-tile:hover img {
+  transform: scale(1.04);
+}
+.category-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 0 0;
+}
+.category-title h3 {
+  font-size: 13px;
+}
+.category-title g-icon {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 800px) {
+  .collection-section {
+    padding-block: 25px 50px;
+  }
+}
+@media (max-width: 800px) {
+  .category-grid {
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .category-image {
+    aspect-ratio: 1.1/1;
+  }
+}
+@media (max-width: 800px) {
+  .category-title {
+    padding-top: 12px;
+    margin-bottom: 15px;
+  }
+}
+@media (max-width: 550px) {
+  .collection-section {
+    padding-top: 23px;
+  }
+}
+@media (max-width: 550px) {
+  .category-grid {
+    gap: 13px;
+  }
+}
+@media (max-width: 550px) {
+  .category-title h3 {
+    font-size: 11px;
+  }
+}
+@media (max-width: 550px) {
+  .category-title g-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 550px) {
+  .category-image {
+    aspect-ratio: 4/5;
+  }
+}
+@media (max-width: 550px) {
+  .category-title {
+    padding-top: 10px;
+    margin-bottom: 9px;
+  }
+}
+.space-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+.space-links a {
+  border: 1px solid #d8d4cb;
+  padding: 18px 24px;
+  display: block;
+  transition: background 0.2s;
+}
+.space-links a:hover {
+  background: #e8e5dc;
+}
+
+.space-links a { border: var(--control-edge); border-radius: var(--control-radius); }
+.space-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.space-links a { flex:0 0 auto; padding:10px 22px; border-radius:999px; }

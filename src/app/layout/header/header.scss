@@ -1,0 +1,223 @@
+.announcement {
+  height: 31px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 5.1%;
+  background: #eeeae2;
+  color: #6c6d62;
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+.site-header {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 5.1%;
+  background: #fbfaf7;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid #e7e4dc;
+  gap: 25px;
+}
+.desktop-nav {
+  display: flex;
+  gap: 29px;
+  align-items: center;
+}
+.desktop-nav a {
+  font-size: 11px;
+  white-space: nowrap;
+  position: relative;
+  line-height: 2.4;
+}
+.desktop-nav a:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: 1px;
+  background: #865438;
+  transition: width 0.2s;
+}
+.desktop-nav a:hover:after {
+  width: 100%;
+}
+.desktop-nav a.active:after {
+  width: 100%;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.language-button {
+  border: 0;
+  border-inline-end: 1px solid #d5d4cb;
+  background: none;
+  padding: 4px 19px 4px 0;
+  font-size: 12px;
+}
+.basket-button {
+  position: relative;
+}
+.cart-count {
+  position: absolute;
+  top: 0;
+  inset-inline-end: -1px;
+  font-size: 9px;
+  border-radius: 50%;
+  background: #e9e4d9;
+  color: #383e31;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+.mobile-menu-button {
+  display: none;
+}
+.mobile-nav {
+  position: fixed;
+  top: 100px;
+  left: 0;
+  right: 0;
+  z-index: 29;
+  background: #fbfaf7;
+  padding: 20px 6%;
+  box-shadow: 0 14px 25px #2221;
+  display: grid;
+  gap: 12px;
+}
+:host-context([dir="rtl"]) .language-button {
+  padding: 4px 0 4px 19px;
+}
+@media (max-width: 1100px) {
+  .desktop-nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 1100px) {
+  .site-header {
+    gap: 15px;
+    padding-inline: 4%;
+  }
+}
+@media (max-width: 1100px) {
+  .header-actions {
+    gap: 7px;
+  }
+}
+@media (max-width: 800px) {
+  .announcement {
+    height: 28px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 800px) {
+  .site-header {
+    height: 78px;
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .desktop-nav {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+}
+@media (max-width: 800px) {
+  .header-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .mobile-nav {
+    top: 78px;
+  }
+}
+@media (max-width: 800px) {
+  .mobile-nav a {
+    padding: 8px 0;
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .language-button {
+    padding-inline-end: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .announcement {
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 550px) {
+  .announcement span:first-child {
+    font-size: 6px;
+  }
+}
+@media (max-width: 550px) {
+  .announcement span:last-child {
+    font-size: 6px;
+  }
+}
+@media (max-width: 550px) {
+  .site-header {
+    padding-inline: 20px;
+    gap: 7px;
+  }
+}
+@media (max-width: 550px) {
+  .header-actions {
+    gap: 1px;
+  }
+}
+@media (max-width: 550px) {
+  .language-button {
+    font-size: 11px;
+    padding-inline-end: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .cart-count {
+    inset-inline-end: -2px;
+    font-size: 8px;
+    min-width: 15px;
+    height: 15px;
+    top: 2px;
+  }
+}
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+@media (max-width: 800px) {
+  .mobile-nav {
+    top: 106px;
+  }
+}
+
+.language-button { border: var(--control-edge); border-radius: var(--control-radius); padding: 5px 12px; }
+:host-context([dir="rtl"]) .language-button { padding: 5px 12px; }
+
+.basket-button { width: auto; gap: 6px; padding-inline: 10px; }
+.cart-caption { font-size: 12px; }
+@media (max-width: 550px) {
+  .cart-caption { display: none; }
+}
+.language-button, .basket-button { border: 0; }
+.site-header { transition: background-color .22s ease; }
+:host(.over-hero) .site-header { background: rgba(251,250,247,.74); backdrop-filter: blur(5px); }
+:host(.over-hero) .announcement { background: rgba(238,234,226,.85); }
+@media(min-width:1025px){.desktop-nav a,.cart-caption,.language-button{font-size:15px;}}

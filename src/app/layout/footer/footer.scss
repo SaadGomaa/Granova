@@ -1,0 +1,133 @@
+.site-footer {
+  background: #2c332c;
+  color: #e8e8de;
+  padding: 65px 5.1% 20px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1.3fr;
+  gap: 70px;
+  max-width: 1600px;
+  margin: auto;
+  padding-bottom: 58px;
+}
+.footer-brand .wordmark {
+  font-size: 32px;
+}
+.footer-brand p {
+  color: #aeb2a7;
+  font-size: 12px;
+  white-space: pre-line;
+  margin-top: 25px;
+  line-height: 1.9;
+}
+.footer-top > div:not(.footer-brand) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+}
+.footer-top .eyebrow {
+  color: #9da394;
+  font-size: 9px;
+  margin-bottom: 8px;
+}
+.footer-top > div > a:not(.wordmark) {
+  font-size: 12px;
+}
+.footer-top a:hover {
+  color: #d7b695;
+}
+.social-label {
+  color: #aeb2a7;
+  font-size: 10px;
+  max-width: 260px;
+}
+.footer-bottom {
+  border-top: 1px solid #ffffff1f;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  color: #9ea595;
+  font-size: 9px;
+  max-width: 1600px;
+  margin: auto;
+}
+.footer-bottom span:last-child {
+  max-width: 560px;
+}
+:host-context([dir="rtl"]) .footer-bottom {
+  font-size: 10px;
+}
+@media (max-width: 1100px) {
+  .footer-top {
+    gap: 35px;
+  }
+}
+@media (max-width: 800px) {
+  .footer-top {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 800px) {
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 800px) {
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .site-footer {
+    padding: 45px 24px 80px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-top {
+    gap: 33px 25px;
+    grid-template-columns: 0.9fr 1.4fr;
+    padding-bottom: 35px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-brand .wordmark {
+    font-size: 28px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-brand p {
+    font-size: 11px;
+    margin-top: 20px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-top > div > a:not(.wordmark) {
+    font-size: 11px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-top > div:not(.footer-brand) {
+    gap: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-top .eyebrow {
+    font-size: 8px;
+  }
+}
+@media (max-width: 550px) {
+  .social-label {
+    font-size: 9px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-bottom {
+    font-size: 8px;
+    gap: 9px;
+  }
+}

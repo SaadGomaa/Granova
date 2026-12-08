@@ -1,0 +1,139 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11%;
+  padding-block: 20px 80px;
+}
+.contact-primary {
+  background: #eeeee6;
+  padding: 48px;
+}
+.contact-primary h2 {
+  margin: 25px 0;
+}
+.contact-primary p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+  max-width: 350px;
+}
+.contact-primary .button {
+  gap: 20px;
+}
+.phone-link {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-top: 24px;
+}
+.contact-details article {
+  display: flex;
+  gap: 23px;
+  padding: 25px 0;
+  border-bottom: 1px solid #dedfd5;
+}
+.contact-details article:first-child {
+  padding-top: 3px;
+}
+.contact-details article > g-icon {
+  margin-top: 5px;
+  color: #867254;
+}
+.contact-details h3 {
+  margin: 12px 0;
+}
+.contact-details p {
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 350px;
+}
+.contact-details .text-link {
+  margin-top: 15px;
+}
+.social-monogram {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-style: italic;
+  color: #867254;
+  width: 22px;
+  flex-shrink: 0;
+}
+.payment-note {
+  padding-block: 0 85px;
+}
+.payment-note p {
+  max-width: 850px;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+@media (max-width: 800px) {
+  .contact-layout {
+    gap: 6%;
+  }
+}
+@media (max-width: 800px) {
+  .contact-primary {
+    padding: 30px;
+  }
+}
+@media (max-width: 800px) {
+  .contact-primary h2 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 800px) {
+  .contact-primary .button {
+    gap: 12px;
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 800px) {
+  .phone-link {
+    font-size: 23px;
+  }
+}
+@media (max-width: 550px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-block: 5px 40px;
+  }
+}
+@media (max-width: 550px) {
+  .contact-primary {
+    padding: 30px 24px;
+  }
+}
+@media (max-width: 550px) {
+  .contact-primary h2 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 550px) {
+  .contact-primary .button {
+    font-size: 11px;
+    gap: 20px;
+  }
+}
+@media (max-width: 550px) {
+  .contact-details article {
+    gap: 18px;
+  }
+}
+@media (max-width: 550px) {
+  .contact-details h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 550px) {
+  .payment-note {
+    padding-bottom: 45px;
+  }
+}
+@media (max-width: 550px) {
+  .payment-note p {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,41 @@
+<div
+  class="gallery"
+  tabindex="0"
+  (keydown.arrowleft)="move(-1)"
+  (keydown.arrowright)="move(1)"
+  [attr.aria-label]="l.t('Product image gallery','صور المنتج')"
+>
+  <div class="gallery-stage">
+    @for(image of product().gallery;track image;let i=$index){<img
+      [src]="image"
+      [class.active]="i===current()"
+      [attr.aria-hidden]="i!==current()"
+      [alt]="l.t(product().name,product().nameAr)"
+      [attr.loading]="i===0?'eager':'lazy'"
+    />}<button
+      class="previous"
+      (click)="move(-1)"
+      [attr.aria-label]="l.t('Previous photo','الصورة السابقة')"
+    >
+      ‹</button
+    ><button
+      class="next"
+      (click)="move(1)"
+      [attr.aria-label]="l.t('Next photo','الصورة التالية')"
+    >
+      ›</button
+    ><span class="gallery-count"
+      >{{current()+1}} / {{product().gallery.length}}</span
+    >
+  </div>
+  <div class="gallery-thumbs">
+    @for(image of product().gallery;track image;let i=$index){<button
+      [class.active]="current()===i"
+      (click)="current.set(i)"
+      [attr.aria-pressed]="current()===i"
+      [attr.aria-label]="l.t('View photo','عرض الصورة')+(i+1)"
+    >
+      <img [src]="image" alt="" loading="lazy" /></button
+    >}
+  </div>
+</div>

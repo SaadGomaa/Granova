@@ -1,0 +1,129 @@
+<div class="drawer-backdrop" (click)="cart.close()"></div>
+<section
+  class="quote-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="quote-title"
+  (keydown)="trap($event)"
+>
+  <header class="drawer-header">
+    <div>
+      <span class="eyebrow">{{l.t('YOUR SELECTION','اختياراتك')}}</span>
+      <h2 id="quote-title">
+        {{l.t('Your Cart','سلة المشتريات')}}
+      </h2>
+    </div>
+    <button
+      class="icon-button drawer-close"
+      (click)="cart.close()"
+      [attr.aria-label]="l.t('Close Cart','إغلاق السلة')"
+    >
+      <g-icon name="close" />
+    </button>
+  </header>
+  @if(cart.items().length){
+  <p class="drawer-intro">
+    {{l.t('Collect the pieces you love. Our team will help with the details.','جمّع القطع اللي عجبتك، وفريقنا يساعدك في باقي التفاصيل.')}}
+  </p>
+  <div class="drawer-items">
+    @for(item of cart.items();track item.key){
+    <article class="cart-line">
+      <img
+        [src]="item.product.image"
+        [alt]="l.t(item.product.name,item.product.nameAr)"
+        width="104"
+        height="104"
+      />
+      <div class="cart-line-info">
+        <a [routerLink]="['/products',item.product.slug]" (click)="cart.close()"
+          >{{l.t(item.product.name,item.product.nameAr)}}</a
+        ><span class="product-code">{{item.product.id}}</span
+        >@if(item.variant;as v){<span class="fine-print"
+          >{{l.t(v.en,v.ar)}}</span
+        >}<span class="line-price"
+          >{{priceLabel(item.variant?.price??item.product.price,l.language()==='ar')}}</span
+        >
+        <div class="quantity-control">
+          <button
+            (click)="cart.update(item.key,item.quantity-1)"
+            [disabled]="item.quantity<=1"
+            [attr.aria-label]="l.t('Decrease quantity for '+item.product.name,'تقليل كمية '+item.product.nameAr)"
+          >
+            <g-icon name="minus" /></button
+          ><span>{{item.quantity}}</span
+          ><button
+            (click)="cart.update(item.key,item.quantity+1)"
+            [disabled]="item.quantity>=99"
+            [attr.aria-label]="l.t('Increase quantity for '+item.product.name,'زيادة كمية '+item.product.nameAr)"
+          >
+            <g-icon name="plus" />
+          </button>
+        </div>
+      </div>
+      <button
+        class="remove-item"
+        (click)="cart.remove(item.key)"
+        [attr.aria-label]="l.t('Remove '+item.product.name,'حذف '+item.product.nameAr)"
+      >
+        <g-icon name="close" />
+      </button>
+    </article>
+    }
+  </div>
+  <div class="drawer-bottom">
+    <div class="subtotal">
+      <span>{{l.t('Fixed-price subtotal','إجمالي الأسعار الثابتة')}}</span
+      ><strong>{{priceLabel(cart.subtotal(),l.language()==='ar')}}</strong>
+    </div>
+    @if(cart.hasRange()){
+    <p class="fine-print">
+      {{l.t('We confirm collection prices separately.','الأطقم ذات نطاق السعر تُحسب بشكل منفصل.')}}
+    </p>
+    }<label for="quote-note"
+      >{{l.t('Anything we should know? (optional)','أي تفاصيل تحب تضيفها؟ (اختياري)')}}</label
+    ><textarea
+      id="quote-note"
+      rows="2"
+      maxlength="1000"
+      [value]="note()"
+      (input)="cart.setNote($any($event.target).value)"
+      [placeholder]="l.t('Quantities, finishes, your space…','الكميات، التشطيب، طبيعة المكان…')"
+    ></textarea>
+    <p class="selection-count">
+      {{cart.count()}} {{l.t('items in your cart','قطعة في السلة')}}
+    </p>
+    <a
+      class="button button-dark button-full"
+      [href]="cart.url(l.language()==='ar',note())"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><g-icon name="whatsapp" />{{l.t('Send Cart on WhatsApp','ابعت السلة على واتساب')}}<g-icon name="arrow" /></a
+    ><button class="copy-request" (click)="copy()">
+      <g-icon [name]="copied()?'check':'copy'" />{{copied()?l.t('Request copied','تم نسخ الطلب'):l.t('Copy enquiry text','نسخ نص الاستفسار')}}
+    </button>
+    <p class="fine-print">
+      {{l.t('Your selection is added to a WhatsApp message. Review it and tap Send in WhatsApp. Pricing, delivery and payment are agreed with our team.','اختياراتك هتظهر في رسالة واتساب. راجعها واضغط إرسال داخل واتساب. السعر والتوصيل وطريقة الدفع يتم الاتفاق عليهم مع فريقنا.')}}
+    </p>
+    @if(copyFailed()){
+    <p role="status" class="fine-print">
+      {{l.t('Copy is unavailable. Use the WhatsApp button above.','النسخ غير متاح. استخدم زر واتساب بالأعلى.')}}
+    </p>
+    }@if(cart.notice()){
+    <p class="fine-print" role="status">
+      {{l.t('This browser could not save your selection. Keep this page open.','المتصفح لم يتمكن من حفظ اختياراتك. احتفظ بالصفحة مفتوحة.')}}
+    </p>
+    }
+  </div>
+  }@else{
+  <div class="empty-cart">
+    <g-icon name="bag" />
+    <h3>{{l.t('Room for something good.','في مكان لقطعة مميزة.')}}</h3>
+    <p>
+      {{l.t('Explore the collection and add your favourite pieces to your cart.','تصفح المنتجات وأضف قطعك المفضلة للسلة.')}}
+    </p>
+    <a class="button button-dark" routerLink="/products" (click)="cart.close()"
+      >{{l.t('Explore products','تصفح المنتجات')}}<g-icon name="arrow"
+    /></a>
+  </div>
+  }
+</section>

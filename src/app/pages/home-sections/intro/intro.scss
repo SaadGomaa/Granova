@@ -1,0 +1,13 @@
+.intro-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+.intro-heading .eyebrow { margin-bottom: 12px; }
+.intro-heading h2 { font-size: clamp(28px, 3.2vw, 48px); }
+.intro-copy p { max-width: 54ch; margin-bottom: 14px; }
+@media (max-width: 700px) {
+  .intro-section { grid-template-columns: 1fr; gap: 16px; }
+}

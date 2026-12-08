@@ -1,0 +1,17 @@
+<section class="featured-section section-wrap">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">{{l.t('THE DESIGN EDIT','مختارات التصميم')}}</span>
+      <h2>
+        {{l.t('Quiet forms.','خطوط هادية.')}}
+        <em>{{l.t('Strong character.','وحضور مميز.')}}</em>
+      </h2>
+    </div>
+    <span class="section-aside"
+      >{{l.t('A few ideas for your next space.','أفكار لمساحتك الجاية.')}}</span
+    >
+  </div>
+  <div class="product-grid">
+    @for(p of featured;track p.id){<g-product-card [product]="p" />}
+  </div>
+</section>

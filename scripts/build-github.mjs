@@ -1,0 +1,11 @@
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, writeFileSync } from 'node:fs';
+const repo = process.env['GITHUB_REPOSITORY']?.split('/')[1];
+const explicit = process.env['BASE_HREF'];
+const base = explicit || (repo && !repo.endsWith('.github.io') ? `/${repo}/` : '/');
+if (!/^\/(?:[A-Za-z0-9._-]+\/)*$/.test(base)) throw new Error('BASE_HREF must be / or /repository-name/');
+execFileSync(process.execPath,['node_modules/@angular/cli/bin/ng.js','build','--base-href',base],{stdio:'inherit'});
+const out='dist/granova/browser';
+copyFileSync(`${out}/index.html`,`${out}/404.html`);
+writeFileSync(`${out}/.nojekyll`,'');
+console.log(`GitHub Pages build ready at ${out}; base href: ${base}`);

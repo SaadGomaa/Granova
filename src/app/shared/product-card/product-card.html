@@ -1,0 +1,36 @@
+<article class="product-card">
+  <div class="product-picture">
+    <a
+      [routerLink]="['/products',product().slug]"
+      [attr.aria-label]="l.t('View '+product().name,'عرض '+product().nameAr)"
+      ><img
+        [ngSrc]="product().image"
+        [alt]="l.t(product().name,product().nameAr)"
+        width="640"
+        height="640"
+        sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 25vw"
+        disableOptimizedSrcset /></a
+    >@if(product().variants?.length){<a
+      class="quick-add"
+      [routerLink]="['/products',product().slug]"
+      [attr.aria-label]="l.t('Choose wood type','اختر نوع الخشب')"
+      ><g-icon name="plus" /></a
+    >}@else{<button
+      class="quick-add"
+      (click)="cart.add(product())"
+      [attr.aria-label]="l.t('Add '+product().name+' to Cart','إضافة '+product().nameAr+' إلى السلة')"
+    >
+      <g-icon name="plus" /></button
+    >}
+  </div>
+  <div class="product-caption">
+    <div>
+      <a [routerLink]="['/products',product().slug]" class="product-name"
+        >{{l.t(product().name,product().nameAr)}}</a
+      ><span class="product-code">{{product().id}}</span>
+    </div>
+    <span class="quote-label"
+      >{{priceLabel(product().price,l.language()==='ar')}}</span
+    >
+  </div>
+</article>

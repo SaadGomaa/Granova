@@ -1,0 +1,118 @@
+@if(product();as p){
+<div class="breadcrumb section-wrap">
+  <a routerLink="/products">{{l.t('All pieces','كل القطع')}}</a><span>/</span
+  ><span>{{l.t(p.name,p.nameAr)}}</span>
+</div>
+<section class="product-detail section-wrap">
+  <g-gallery [product]="p" />
+  <div class="detail-info">
+    <span class="eyebrow">{{categoryName()}}</span>
+    <h1>{{l.t(p.name,p.nameAr)}}</h1>
+    <span class="product-code">{{p.id}}</span>
+    <p class="detail-description">{{l.t(p.description,p.descriptionAr)}}</p>
+    @if(p.variants?.length){
+    <fieldset class="material-options">
+      <legend>{{l.t('Wood type','نوع الخشب')}}</legend>
+      @for(v of p.variants;track v.id){<button
+        type="button"
+        [class.selected]="variant()===v.id"
+        [attr.aria-pressed]="variant()===v.id"
+        (click)="variant.set(v.id)"
+      >
+        {{l.t(v.en,v.ar)}}
+        <span>{{priceLabel(v.price,l.language()==='ar')}}</span></button
+      >}
+    </fieldset>
+    }
+    <div class="request-price">
+      {{priceLabel(selectedPrice(),l.language()==='ar')}}<span
+        >{{isRange()?l.t('Price depends on the selected pieces.','السعر حسب القطع المختارة.'):l.t('Price per unit · confirmed on enquiry','سعر القطعة · يُؤكد عند الطلب')}}</span
+      >
+    </div>
+    <div class="detail-add">
+      <div class="quantity-control">
+        <button
+          (click)="quantity.set(quantity()-1)"
+          [disabled]="quantity()<=1"
+          [attr.aria-label]="l.t('Decrease quantity','تقليل الكمية')"
+        >
+          <g-icon name="minus" /></button
+        ><span>{{quantity()}}</span
+        ><button
+          (click)="quantity.set(quantity()+1)"
+          [disabled]="quantity()>=99"
+          [attr.aria-label]="l.t('Increase quantity','زيادة الكمية')"
+        >
+          <g-icon name="plus" />
+        </button>
+      </div>
+      <button
+        class="button button-dark"
+        (click)="cart.add(p,quantity(),variant())"
+      >
+        {{l.t('Add to Cart','أضف إلى السلة')}}<g-icon name="bag" />
+      </button>
+    </div>
+    <p class="fine-print">
+      {{l.t('No payment here. Send your selection to our team on WhatsApp to confirm the details.','بدون دفع داخل الموقع. ابعت اختياراتك لفريقنا على واتساب علشان نأكد تفاصيل الطلب.')}}
+    </p>
+    <div class="detail-accordions">
+      <details open>
+        <summary>
+          {{l.t('Dimensions & finishes','المقاسات والتشطيبات')}}
+        </summary>
+        <p>
+          <strong>{{l.t('Dimensions:','الأبعاد:')}}</strong>
+          {{p.dimensions?l.t(p.dimensions[0],p.dimensions[1]):l.t('Contact us to confirm dimensions.','تواصل معنا لتأكيد المقاسات.')}}
+        </p>
+        <p>
+          <strong>{{l.t('Materials:','الخامات:')}}</strong>
+          {{l.t(p.material,p.materialAr)}} @if(p.variants?.length){ ·
+          {{variant()==='teak'?l.t('Teak','تيك'):l.t('Beech','زان')}}}
+        </p>
+      </details>
+      <details>
+        <summary>{{l.t('Customisation','التعديل والتصنيع الخاص')}}</summary>
+        <p>
+          {{l.t('Need a different size or finish? Add a note to your cart or explore our made-to-measure service.','محتاج مقاس أو تشطيب مختلف؟ ضيف ملاحظة للسلة أو شوف خدمة التصنيع الخاص.')}}
+        </p>
+        <a routerLink="/custom" class="text-link"
+          >{{l.t('Explore made to measure','اكتشف التصنيع الخاص')}}<g-icon
+            name="arrow"
+        /></a>
+      </details>
+      <details>
+        <summary>{{l.t('Delivery & payment','التوصيل والدفع')}}</summary>
+        <p>
+          {{l.t('Lead time, delivery coverage and costs are agreed before ordering. Our team can discuss Vodafone Cash, InstaPay or bank transfer, subject to confirmation.','مدة التنفيذ ونطاق التوصيل وتكلفته يتم الاتفاق عليهم قبل الطلب. يمكنك مناقشة الدفع بفودافون كاش أو إنستاباي أو التحويل البنكي مع فريقنا.')}}
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="section-wrap related-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">{{l.t('KEEP EXPLORING','كمّل اكتشاف')}}</span>
+      <h2>
+        {{l.t('In good','قطع')}} <em>{{l.t('company.','بتكمل بعض.')}}</em>
+      </h2>
+    </div>
+    <a routerLink="/products" class="text-link"
+      >{{l.t('All products','كل المنتجات')}}<g-icon name="arrow"
+    /></a>
+  </div>
+  <div class="product-grid">
+    @for(other of related();track other.id){<g-product-card
+      [product]="other"
+    />}
+  </div>
+</section>
+}@else{
+<section class="page-intro section-wrap">
+  <h1>{{l.t('Piece not found.','القطعة غير موجودة.')}}</h1>
+  <a class="button button-dark" routerLink="/products"
+    >{{l.t('Back to collection','ارجع للمنتجات')}}</a
+  >
+</section>
+}

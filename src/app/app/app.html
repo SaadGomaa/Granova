@@ -1,0 +1,10 @@
+<div class="site-shell" [attr.inert]="cart.open()?'':null">
+  <a class="skip-link" href="#main"
+    >{{l.t('Skip to content','انتقل للمحتوى')}}</a
+  >
+  <g-header />
+  <main id="main"><router-outlet /></main>
+  <g-footer />
+  <g-floating-contact />
+</div>
+@if(cart.open()){<g-cart-drawer />}

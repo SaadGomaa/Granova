@@ -1,0 +1,66 @@
+<div class="announcement">
+  <span>{{l.t('WOOD & METAL FURNITURE','أثاث من الخشب والمعدن')}}</span
+  ><span>{{l.t('CAIRO, EGYPT · SINCE 2019','القاهرة، مصر · منذ ٢٠١٩')}}</span>
+</div>
+<header class="site-header">
+  <a class="wordmark" routerLink="/" aria-label="GRANOVA home"
+    >GRANOVA<span>WOOD & METAL</span></a
+  >
+  <nav
+    class="desktop-nav"
+    [attr.aria-label]="l.t('Main navigation','التنقل الرئيسي')"
+  >
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact:true}"
+      >{{l.t('Home','الرئيسية')}}</a
+    ><a routerLink="/products" routerLinkActive="active"
+      >{{l.t('Products','المنتجات')}}</a
+    ><a routerLink="/custom" routerLinkActive="active"
+      >{{l.t('Made to measure','تصنيع خاص')}}</a
+    ><a routerLink="/about" routerLinkActive="active"
+      >{{l.t('Our story','حكايتنا')}}</a
+    ><a routerLink="/contact" routerLinkActive="active"
+      >{{l.t('Contact','تواصل معنا')}}</a
+    >
+  </nav>
+  <div class="header-actions">
+    <button
+      class="language-button"
+      (click)="l.toggle()"
+      [attr.aria-label]="l.t('Switch to Arabic','Switch to English')"
+    >
+      {{l.t('العربية','EN')}}</button
+    ><button
+      class="basket-button icon-button"
+      (click)="cart.show()"
+      [attr.aria-label]="l.t('Open Cart, '+cart.count()+' items','فتح السلة، '+cart.count()+' قطعة')"
+    >
+      <g-icon name="bag" /><span class="cart-caption">{{l.t('Cart','السلة')}}</span><span class="cart-count"
+        >{{cart.count()}}</span
+      ></button
+    ><button
+      class="icon-button mobile-menu-button"
+      (click)="menu.set(!menu())"
+      [attr.aria-expanded]="menu()"
+      aria-controls="mobile-nav"
+      [attr.aria-label]="l.t('Toggle menu','فتح أو إغلاق القائمة')"
+    >
+      <g-icon [name]="menu()?'close':'menu'" />
+    </button>
+  </div>
+</header>
+@if(menu()){
+<nav
+  id="mobile-nav"
+  class="mobile-nav"
+  [attr.aria-label]="l.t('Mobile navigation','قائمة الموبايل')"
+>
+  <a routerLink="/">{{l.t('Home','الرئيسية')}}</a
+  ><a routerLink="/products">{{l.t('Products','المنتجات')}}</a
+  ><a routerLink="/custom">{{l.t('Made to measure','تصنيع خاص')}}</a
+  ><a routerLink="/about">{{l.t('Our story','حكايتنا')}}</a
+  ><a routerLink="/contact">{{l.t('Contact','تواصل معنا')}}</a>
+</nav>
+}

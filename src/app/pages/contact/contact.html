@@ -1,0 +1,72 @@
+<section class="page-intro section-wrap">
+  <span class="eyebrow">{{l.t('GET IN TOUCH','تواصل معانا')}}</span>
+  <h1>
+    {{l.t('Good things start','كل حاجة حلوة بتبدأ')}}<br />{{l.t('with a','بـ')}} <em>{{l.t('conversation.','كلام بسيط.')}}</em>
+  </h1>
+  <p>
+    {{l.t('A question about a piece, an idea for your café, or something completely new. We’d like to hear it.','سؤال عن قطعة، فكرة لكافيه، أو حاجة جديدة تمامًا. حابين نسمعها.')}}
+  </p>
+</section>
+<section class="contact-layout section-wrap">
+  <div class="contact-primary">
+    <span class="eyebrow">{{l.t('TALK TO OUR TEAM','اتكلم مع فريقنا')}}</span>
+    <h2>
+      {{l.t('Let’s find the','نلاقي مع بعض')}}<br /><em
+        >{{l.t('right fit.','اللي يناسبك.')}}</em
+      >
+    </h2>
+    <p>
+      {{l.t('WhatsApp is the simplest way to discuss products, custom sizes, prices and delivery.','واتساب أسهل طريقة نتكلم بيها عن المنتجات والمقاسات الخاصة والأسعار والتوصيل.')}}
+    </p>
+    <a
+      class="button button-dark"
+      [href]="url()"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><g-icon name="whatsapp" />{{l.t('Chat on WhatsApp','كلمنا على واتساب')}}<g-icon name="arrow" /></a
+    ><a class="phone-link" href="tel:+201226059399" dir="ltr">01226059399</a>
+  </div>
+  <div class="contact-details">
+    <article>
+      <g-icon name="pin" />
+      <div>
+        <span class="eyebrow">{{l.t('OUR LOCATION','مكاننا')}}</span>
+        <h3>{{l.t('Cairo, Egypt','القاهرة، مصر')}}</h3>
+        <p>
+          {{l.t('Contact our team for the exact factory address and to arrange a visit.','تواصل مع فريقنا للحصول على عنوان المصنع بالتفصيل وتنسيق الزيارة.')}}
+        </p>
+      </div>
+    </article>
+    <article>
+      <g-icon name="bag" />
+      <div>
+        <span class="eyebrow"
+          >{{l.t('ALREADY FOUND YOUR PIECES?','اخترت القطع اللي عجبتك؟')}}</span
+        >
+        <h3>{{l.t('Send us your selection.','ابعتلنا اختياراتك.')}}</h3>
+        <p>
+          {{l.t('Add products to your cart. Their names, codes and quantities will be included in your WhatsApp message.','أضف المنتجات للسلة. الأسماء والأكواد والكميات هتكون موجودة في رسالة واتساب.')}}
+        </p>
+        <a routerLink="/products" class="text-link"
+          >{{l.t('Explore products','تصفح المنتجات')}}<g-icon name="arrow"
+        /></a>
+      </div>
+    </article>
+    <article>
+      <div class="social-monogram">G.</div>
+      <div>
+        <span class="eyebrow">{{l.t('ON SOCIAL','على السوشيال')}}</span>
+        <h3>GRANOVA</h3>
+        <p>
+          {{l.t('Find us by name on Facebook and Instagram. Ask our team for the official page links.','دور علينا بالاسم على فيسبوك وإنستجرام. اطلب روابط الصفحات الرسمية من فريقنا.')}}
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="payment-note section-wrap">
+  <span class="eyebrow">{{l.t('A NOTE ON ORDERING','بخصوص الطلبات')}}</span>
+  <p>
+    {{l.t('This website is a furniture catalogue with a cart. Final specifications, pricing and delivery are confirmed on WhatsApp. Discuss Vodafone Cash, InstaPay or bank transfer with our team and confirm the receiving details before paying.','الموقع كتالوج منتجات فيه سلة مشتريات. المواصفات النهائية والسعر والتوصيل يتم تأكيدهم على واتساب. ناقش الدفع بفودافون كاش أو إنستاباي أو التحويل البنكي مع فريقنا، وأكد بيانات المستلم قبل الدفع.')}}
+  </p>
+</section>

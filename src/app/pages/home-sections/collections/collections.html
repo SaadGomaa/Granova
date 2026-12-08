@@ -1,0 +1,40 @@
+<section id="collection" class="section-wrap collection-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">{{l.t('FIND YOUR PIECE','اختار قطعتك')}}</span>
+      <h2>
+        {{l.t('A place for','مكان لكل')}}
+        <em>{{l.t('every piece.','قطعة.')}}</em>
+      </h2>
+    </div>
+    <a routerLink="/products" class="text-link"
+      >{{l.t('View all products','كل المنتجات')}}<g-icon name="arrow"
+    /></a>
+  </div>
+  <div class="category-grid">
+    @for(c of homeCategories;track c.id){<a
+      class="category-tile"
+      routerLink="/products"
+      [queryParams]="{category:c.id}"
+      ><div class="category-image">
+        <img
+          [src]="c.image"
+          width="640"
+          height="640"
+          loading="lazy"
+          [alt]="l.t(c.en,c.ar)"
+        />
+      </div>
+      <div class="category-title">
+        <h3>{{l.t(c.en,c.ar)}}</h3>
+        <g-icon name="arrow" /></div></a
+    >}
+  </div>
+  <div class="space-links">
+    <a routerLink="/products" [queryParams]="{space:'indoor'}"
+      >{{l.t('Indoor collection','أثاث داخلي')}} ↗</a
+    ><a routerLink="/products" [queryParams]="{space:'outdoor'}"
+      >{{l.t('Outdoor collection','أثاث خارجي')}} ↗</a
+    >
+  </div>
+</section>

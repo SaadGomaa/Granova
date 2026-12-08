@@ -1,0 +1,66 @@
+<section class="page-intro section-wrap">
+  <span class="eyebrow"
+    >{{l.t('THE GRANOVA COLLECTION','منتجات GRANOVA')}}</span
+  >
+  <h1>
+    {{l.t('Pieces with','قطع ليها')}} <em>{{l.t('purpose.','معنى.')}}</em>
+  </h1>
+  <p>
+    {{l.t('Wood and metal furniture for the spaces we share. Find a starting point. Make it yours.','أثاث خشبي ومعدني للمساحات اللي بتجمعنا. اختار نقطة البداية وكمّلها على ذوقك.')}}
+  </p>
+</section>
+<section class="catalog-section section-wrap">
+  <div class="space-tabs">
+    @for(t of spaces;track t.id){<button
+      [class.selected]="space()===t.id"
+      (click)="setSpace(t.id)"
+    >
+      {{l.t(t.en,t.ar)}}</button
+    >}
+  </div>
+  <div class="catalog-toolbar">
+    <div
+      class="category-tabs"
+      [attr.aria-label]="l.t('Product categories','تصنيفات المنتجات')"
+    >
+      <button
+        [class.selected]="category()==='all'"
+        (click)="setCategory('all')"
+      >
+        {{l.t('All pieces','كل القطع')}}</button
+      >@for(c of categories;track c.id){<button
+        [class.selected]="category()===c.id"
+        (click)="setCategory(c.id)"
+      >
+        {{l.t(c.en,c.ar)}}</button
+      >}
+    </div>
+    <label class="search-box"
+      ><g-icon name="search" /><input
+        type="search"
+        [value]="search()"
+        (input)="search.set($any($event.target).value)"
+        [placeholder]="l.t('Search pieces or codes','ابحث بالاسم أو الكود')"
+        [attr.aria-label]="l.t('Search products by name or code','ابحث عن منتج بالاسم أو الكود')"
+    /></label>
+  </div>
+  <div class="catalog-meta">
+    <span>{{filtered().length}} {{l.t('designs','تصميم')}}</span
+    ><span>{{l.t('GRANOVA COLLECTION','مجموعة GRANOVA')}}</span>
+  </div>
+  @if(filtered().length){
+  <div class="product-grid catalog-grid">
+    @for(p of filtered();track p.id){<g-product-card [product]="p" />}
+  </div>
+  }@else{
+  <div class="no-results">
+    <h2>{{l.t('Let’s try another search.','نجرب بحث مختلف؟')}}</h2>
+    <p>
+      {{l.t('No matching pieces yet. Search another name or product code.','مفيش قطع مطابقة حاليًا. جرّب اسم أو كود مختلف.')}}
+    </p>
+    <button class="button button-dark" (click)="reset()">
+      {{l.t('Show all products','اعرض كل المنتجات')}}
+    </button>
+  </div>
+  }
+</section>

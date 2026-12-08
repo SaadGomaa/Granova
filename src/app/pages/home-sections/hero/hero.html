@@ -1,0 +1,58 @@
+<section class="hero">
+  <div class="hero-slides">
+    @for(image of images;track image;let i=$index){<img
+      [src]="image"
+      [class.current]="slide()===i"
+      [attr.fetchpriority]="i===0?'high':'auto'"
+      alt=""
+      aria-hidden="true"
+    />}
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-copy">
+    <span class="eyebrow"
+      >{{l.t('WOOD & METAL FURNITURE','أثاث من الخشب والمعدن')}}</span
+    >
+    <h1>
+      {{l.t('Furniture for','أثاث على')}}<br /><em
+        >{{l.t('your space.','مقاس مساحتك.')}}</em
+      >
+    </h1>
+    <p>
+      {{l.t('For cafés that bring people together.\nFor homes that feel like you.','للكافيهات اللي بتجمع الناس.\nوللبيوت اللي بتشبه أصحابها.')}}
+    </p>
+    <a class="button button-light" routerLink="/products"
+      >{{l.t('Explore the collection','اكتشف المنتجات')}}<g-icon name="arrow"
+    /></a>
+  </div>
+  <div class="hero-controls">
+    <button
+      (click)="move(-1)"
+      [attr.aria-label]="l.t('Previous slide','الصورة السابقة')"
+    >
+      ‹</button
+    >@for(image of images;track image;let i=$index){<button
+      class="hero-dot"
+      [class.active]="slide()===i"
+      (click)="select(i)"
+      [attr.aria-label]="l.t('Slide','الصورة')+(i+1)"
+      [attr.aria-pressed]="slide()===i"
+    ></button
+    >}<button
+      (click)="move(1)"
+      [attr.aria-label]="l.t('Next slide','الصورة التالية')"
+    >
+      ›</button
+    ><button
+      (click)="toggle()"
+      [attr.aria-label]="paused()?l.t('Play slideshow','تشغيل العرض'):l.t('Pause slideshow','إيقاف العرض')"
+    >
+      {{paused()?'▶':'||'}}
+    </button>
+  </div>
+  <div class="hero-bottom">
+    <span
+      >{{l.t('INDOOR & OUTDOOR COLLECTIONS','مجموعات الأثاث الداخلي والخارجي')}}</span
+    ><a href="#collection">{{l.t('SCROLL TO EXPLORE','اكتشف المزيد')}} ↓</a>
+  </div>
+</section>
